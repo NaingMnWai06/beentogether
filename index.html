@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<title>3monthsary of Chat</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #740004b4, #ff9071);
+    overflow: hidden;
+}
+
+/* Card */
+.card {
+    background: white;
+    padding: 35px;
+    border-radius: 20px;
+    text-align: center;
+    width: 340px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    animation: fadeIn 1.5s ease;
+}
+
+h1 {
+    color: #ff4d6d;
+}
+
+.date {
+    font-size: 20px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.message {
+    margin: 15px 0;
+    font-size: 16px;
+}
+
+.days {
+    margin-top: 15px;
+    font-size: 18px;
+    color: #ff4d6d;
+}
+
+/* Button */
+button {
+    margin-top: 20px;
+    padding: 10px 18px;
+    border: none;
+    background: #ff4d6d;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #e8435c;
+}
+
+/* Fade animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    color: rgba(255, 77, 109, 0.6);
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(100vh) scale(1);
+    }
+    100% {
+        transform: translateY(-10vh) scale(1.5);
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Our days Counter</h1>
+
+    <div class="date">2026-01-24</div>
+
+    <div class="message">
+        I'd choose u in every lifetime.
+    </div>
+
+    <button onclick="calculateDays()">Check Our Days</button>
+
+    <div id="days" class="days"></div>
+</div>
+
+<script>
+// Days Counter
+function calculateDays() {
+    const start = new Date("2026-02-24");
+    const today = new Date();
+
+    const diff = today - start;
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+
+    document.getElementById("days").innerHTML =
+        "💖 Together for " + days + " days";
+}
+
+// Floating hearts generator
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+
+setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
